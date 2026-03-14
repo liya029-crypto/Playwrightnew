@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test'
+
+test("url",async({page})=>
+{
+    await page.goto("https://keralaproperty.in/member/register/")
+    await page.locator("xpath=//*[@class='login']").click()
+     await page.locator('#listowner').waitFor();
+await page.locator('#listowner').selectOption({ value: 'builder' });
+
+  await page.locator('#utitle').fill('Liya Antony');
+
+  await page.getByPlaceholder('Email Address').fill('liyaantony@test.com');
+
+  await page.getByPlaceholder('Password').fill('Test@123');
+
+
+  await page.getByPlaceholder('Confirm Password').fill('Test@123');
+
+  
+  await page.getByPlaceholder('Phone / Mobile').fill('9876543210');
+  await page.getByRole('button', { name: 'Create Account' }).click();
+  await page.screenshot({ path: 'account.png' });
+
+    
+
+await page.waitForTimeout(3000)
+})
